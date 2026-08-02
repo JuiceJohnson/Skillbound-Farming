@@ -1,0 +1,1 @@
+{"required":true,"package":"com.joeym.skillbound.mixin","compatibilityLevel":"JAVA_17","mixins":["FarmingBlockPlacementMixin","ProfessionsBoneMealItemMixin"],"injectors":{"defaultRequire":1}}

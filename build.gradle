@@ -1,0 +1,20 @@
+plugins { id 'fabric-loom' version '1.8-SNAPSHOT'; id 'maven-publish' }
+base { archivesName = 'skillbound-farming' }
+repositories { mavenCentral(); maven { url = 'https://maven.fabricmc.net/' } }
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    modImplementation files('libs/skillbound-core-0.6.0.jar')
+}
+sourceSets.main.java {
+
+    include 'com/joeym/skillbound/farming/**'
+    include 'com/joeym/skillbound/gameplay/FarmingXpHandler.java'
+    include 'com/joeym/skillbound/mixin/FarmingBlockPlacementMixin.java'
+    include 'com/joeym/skillbound/mixin/ProfessionsBoneMealItemMixin.java'
+}
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+java { withSourcesJar(); sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
